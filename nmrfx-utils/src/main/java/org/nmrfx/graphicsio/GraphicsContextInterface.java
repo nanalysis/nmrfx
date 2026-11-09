@@ -20,7 +20,9 @@ package org.nmrfx.graphicsio;
 import javafx.geometry.VPos;
 import javafx.scene.effect.Effect;
 import javafx.scene.paint.Paint;
+import javafx.scene.shape.FillRule;
 import javafx.scene.shape.StrokeLineCap;
+import javafx.scene.shape.StrokeLineJoin;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
 import javafx.scene.transform.Affine;
@@ -115,4 +117,127 @@ public interface GraphicsContextInterface {
     void strokeText(String text, double x, double y);
 
     void translate(double x, double y);
+
+    /**
+     * Concatenates xform onto the current transform (like
+     * javafx.scene.canvas.GraphicsContext.transform).
+     */
+    default void transform(Affine xform) {
+        Affine current = getTransform();
+        Affine result = current == null ? new Affine() : current.clone();
+        result.append(xform);
+        setTransform(result);
+    }
+
+    default void scale(double x, double y) {
+        transform(new Affine(x, 0.0, 0.0, 0.0, y, 0.0));
+    }
+
+    /**
+     * Starts a logical group (an SVG {@code <g>}) of the elements drawn until
+     * the matching {@link #endGroup()}. The group carries the current
+     * transform, so elements inside it are written in local coordinates.
+     *
+     * @param id      identifier for the group, or null
+     * @param opacity group opacity (0-1) applied to the group as a whole
+     */
+    default void beginGroup(String id, double opacity) {
+    }
+
+    default void endGroup() {
+    }
+
+
+    default void setScaleLineWidths(boolean state) {
+    }
+
+
+    default void setId(String id) {
+    }
+
+    default void setLineJoin(StrokeLineJoin join) {
+    }
+
+    default void setMiterLimit(double limit) {
+    }
+
+    default void setLineDashOffset(double offset) {
+    }
+
+    default void setFillRule(FillRule rule) {
+    }
+
+
+    default void fillAndStroke() {
+        fill();
+        stroke();
+    }
+
+
+    default void appendSVGPath(String svgPath) {
+        SVGPathParser.emit(svgPath, null, this);
+    }
+
+
+    default void drawRect(double x, double y, double w, double h, double arcWidth, double arcHeight,
+                          boolean fill, boolean stroke) {
+        if (arcWidth <= 0.0 || arcHeight <= 0.0) {
+            if (fill) {
+                fillRect(x, y, w, h);
+            }
+            if (stroke) {
+                strokeRect(x, y, w, h);
+            }
+        } else {
+            beginPath();
+            appendSVGPath(SVGPathParser.roundRectPath(x, y, w, h, arcWidth / 2.0, arcHeight / 2.0));
+            paintPath(fill, stroke);
+        }
+    }
+
+
+    default void drawOval(double x, double y, double w, double h, boolean fill, boolean stroke) {
+        if (fill) {
+            fillOval(x, y, w, h);
+        }
+        if (stroke) {
+            strokeOval(x, y, w, h);
+        }
+    }
+
+
+    default void drawPolygon(double[] xPoints, double[] yPoints, int nPoints, boolean closed,
+                             boolean fill, boolean stroke) {
+        if (fill) {
+            fillPolygon(xPoints, yPoints, nPoints);
+        }
+        if (stroke) {
+            if (closed) {
+                strokePolygon(xPoints, yPoints, nPoints);
+            } else {
+                strokePolyline(xPoints, yPoints, nPoints);
+            }
+        }
+    }
+
+
+    default void drawText(String text, double x, double y, boolean fill, boolean stroke) {
+        if (fill) {
+            fillText(text, x, y);
+        }
+        if (stroke) {
+            strokeText(text, x, y);
+        }
+    }
+
+
+    default void paintPath(boolean fill, boolean stroke) {
+        if (fill && stroke) {
+            fillAndStroke();
+        } else if (fill) {
+            fill();
+        } else if (stroke) {
+            stroke();
+        }
+    }
 }
