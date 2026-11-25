@@ -1,13 +1,13 @@
 package org.nmrfx.processor.gui.utils;
 
-import de.jensd.fx.glyphs.GlyphsDude;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.geometry.Dimension2D;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.text.Text;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
+import org.kordamp.ikonli.feather.Feather;
+import org.kordamp.ikonli.javafx.FontIcon;
 import org.nmrfx.utils.GUIUtils;
 
 import java.util.List;
@@ -49,10 +49,9 @@ public class OuputSizeDialog {
         heightUnits.setEditable(false);
         CheckBox linkCheckBox = new CheckBox("link");
         linkCheckBox.setSelected(true);
-        Text lockIcon = GlyphsDude.createIcon(FontAwesomeIcon.LOCK,
-                "16.0");
+        FontIcon fontIcon = GUIUtils.createIcon(Feather.LOCK);
         linkCheckBox.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
-        linkCheckBox.setGraphic(lockIcon);
+        linkCheckBox.setGraphic(fontIcon);
 
         grid.add(linkCheckBox, 0, 1);
         grid.add(new Label("Height"), 0, 2);

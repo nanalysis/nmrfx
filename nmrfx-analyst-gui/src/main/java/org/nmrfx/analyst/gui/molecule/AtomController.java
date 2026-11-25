@@ -23,8 +23,6 @@
  */
 package org.nmrfx.analyst.gui.molecule;
 
-import de.jensd.fx.glyphs.GlyphsDude;
-import de.jensd.fx.glyphs.fontawesome.FontAwesomeIcon;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.*;
@@ -43,6 +41,8 @@ import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import javafx.util.converter.DoubleStringConverter;
 import org.controlsfx.dialog.ExceptionDialog;
+import org.kordamp.ikonli.feather.Feather;
+import org.kordamp.ikonli.javafx.FontIcon;
 import org.nmrfx.analyst.gui.AnalystApp;
 import org.nmrfx.analyst.gui.peaks.PeakPPMGetterGUI;
 import org.nmrfx.analyst.gui.tools.LACSPlotGui;
@@ -294,9 +294,9 @@ public class AtomController implements Initializable, StageBasedController, Free
     }
 
     private void setMenuGraphics(TableColumn<Atom, ?> column, boolean deltaColumn) {
-        Text text = GlyphsDude.createIcon(FontAwesomeIcon.BARS);
-        text.setMouseTransparent(true);
-        column.setGraphic(text);
+        FontIcon fxIcon = GUIUtils.createIcon(Feather.MORE_HORIZONTAL);
+        column.setGraphic(fxIcon);
+        fxIcon.setMouseTransparent(true);
         ContextMenu menu = new ContextMenu();
         if (deltaColumn) {
             CheckMenuItem normalizeMenuItem = new CheckMenuItem("Normalize");

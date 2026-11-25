@@ -98,3 +98,10 @@
 .property-sheet .property-pane {
     -fx-padding: 5 5 5 5;   /* shrink just the left inset */
 }
+
+
+.ikonli-font-icon {
+    -fx-font-family: "Feather";
+    -fx-font-weight: normal;
+    -fx-font-style: normal;
+}

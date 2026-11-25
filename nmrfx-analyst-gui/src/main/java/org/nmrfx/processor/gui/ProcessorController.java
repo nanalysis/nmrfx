@@ -52,7 +52,8 @@ import org.controlsfx.control.PropertySheet;
 import org.controlsfx.control.StatusBar;
 import org.controlsfx.dialog.ExceptionDialog;
 import org.greenrobot.eventbus.EventBus;
-import org.kordamp.ikonli.material2.Material2AL;
+import org.kordamp.ikonli.feather.Feather;
+import org.kordamp.ikonli.javafx.FontIcon;
 import org.nmrfx.fxutil.Fx;
 import org.nmrfx.fxutil.Fxml;
 import org.nmrfx.processor.datasets.Dataset;
@@ -367,7 +368,7 @@ public class ProcessorController implements Initializable, ProgressUpdater, NmrC
         titleBox.getChildren().add(spacer);
         if (addMenu) {
             MenuButton menuButton = new MenuButton("");
-            menuButton.setGraphic(GUIUtils.createIconLabel(Material2AL.ADD));
+            menuButton.setGraphic(GUIUtils.createIcon(Feather.PLUS));
             menuButton.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
             menuButton.getStyleClass().add(Styles.SMALL);
             menuButton.setMinHeight(20);
@@ -1207,6 +1208,10 @@ public class ProcessorController implements Initializable, ProgressUpdater, NmrC
     }
 
     private void updateAllAccordionTitles() {
+        FontIcon infoIcon = (FontIcon) detailButton.getGraphic();
+        System.out.println("Font: " + infoIcon.getFont());
+        System.out.println("Style: " + infoIcon.getStyle());
+        System.out.println("StyleClass: " + infoIcon.getStyleClass());
         for (var dimensionPane : dimensionPanes.values()) {
             var content = dimensionPane.getContent();
             if (content instanceof ModifiableAccordionScrollPane accordionScrollPane) {
@@ -1760,7 +1765,7 @@ public class ProcessorController implements Initializable, ProgressUpdater, NmrC
         statusBar.setTooltip(statusBarToolTip);
 
         viewMode.getItems().addAll(DisplayMode.values());
-        Label infoIcon = GUIUtils.createIconLabel(Material2AL.INFO);
+        FontIcon infoIcon = GUIUtils.createIcon(Feather.INFO);
         detailButton.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
         detailButton.setGraphic(infoIcon);
         detailButton.setOnAction(e -> updateAllAccordionTitles());

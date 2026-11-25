@@ -108,7 +108,6 @@ public class PeakMenuBar {
             });
         });
 
-
         editMenu.getItems().add(undoMenu);
         editMenu.getItems().add(redoMenu);
 
