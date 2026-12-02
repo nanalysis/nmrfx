@@ -33,8 +33,9 @@ import javafx.util.converter.DoubleStringConverter;
 import javafx.util.converter.FormatStringConverter;
 import javafx.util.converter.IntegerStringConverter;
 import org.kordamp.ikonli.Ikon;
+import org.kordamp.ikonli.IkonHandler;
 import org.kordamp.ikonli.javafx.FontIcon;
-import org.kordamp.ikonli.materialdesign2.MaterialDesignC;
+import org.kordamp.ikonli.feather.*;
 import org.nmrfx.fxutil.Fx;
 
 import java.io.File;
@@ -44,9 +45,6 @@ import java.util.function.DoubleConsumer;
 import java.util.function.UnaryOperator;
 import static atlantafx.base.theme.Styles.TEXT_SMALL;
 import atlantafx.base.theme.Styles;
-import static org.kordamp.ikonli.material2.Material2AL.*;
-import static org.kordamp.ikonli.material2.Material2MZ.*;
-
 /**
  * @author brucejohnson
  */
@@ -63,6 +61,14 @@ public class GUIUtils {
 
     static final Background ERROR_BACKGROUND = new Background(new BackgroundFill(Color.YELLOW, null, null));
     static final Background DEFAULT_BACKGROUND = new Background(new BackgroundFill(Color.WHITE, null, null));
+    static {
+        for (IkonHandler handler : ServiceLoader.load(IkonHandler.class)) {
+            if (handler.supports(Feather.INFO.getDescription())) {
+                Font loaded = Font.loadFont(handler.getFontResource().toExternalForm(), 16);
+                break;
+            }
+        }
+    }
 
     public static class FixedDecimalFilter implements UnaryOperator<TextFormatter.Change> {
 
@@ -503,34 +509,39 @@ public class GUIUtils {
     }
 
     public static Button addItemButton() {
-        return GUIUtils.iconButton(ADD, null);
+        return GUIUtils.iconButton(Feather.PLUS, null);
     }
+
     public static Button removeItemButton() {
-        return GUIUtils.iconButton(REMOVE, null);
+        return GUIUtils.iconButton(Feather.MINUS, null);
     }
 
     public static Button folderOpenButton() {
-        return GUIUtils.iconButton(FOLDER_OPEN, "Open...");
+        return GUIUtils.iconButton(Feather.FOLDER, "Open...");
     }
+
     public static Button firstItemButton() {
-        return GUIUtils.iconButton(FIRST_PAGE, null);
+        return GUIUtils.iconButton(Feather.CHEVRONS_LEFT, null);
     }
+
     public static Button previousItemButton() {
-        return GUIUtils.iconButton(NAVIGATE_BEFORE, null);
+        return GUIUtils.iconButton(Feather.CHEVRON_LEFT, null);
     }
+
     public static Button nextItemButton() {
-        return GUIUtils.iconButton(NAVIGATE_NEXT, null);
+        return GUIUtils.iconButton(Feather.CHEVRON_RIGHT, null);
     }
+
     public static Button lastItemButton() {
-        return GUIUtils.iconButton(LAST_PAGE, null);
+        return GUIUtils.iconButton(Feather.CHEVRONS_RIGHT, null);
     }
 
     public static Button closeButton() {
-        return GUIUtils.iconButton(MaterialDesignC.CLOSE, "Close");
+        return GUIUtils.iconButton(Feather.X, "Close");
     }
 
     public static Button closeButton(ContentDisplay contentDisplay) {
-        return GUIUtils.iconButton(MaterialDesignC.CLOSE, "Close", contentDisplay);
+        return GUIUtils.iconButton(Feather.X, "Close", contentDisplay);
     }
 
     public static Button iconButton(Ikon icon, String text) {
@@ -592,15 +603,6 @@ public class GUIUtils {
         return button;
     }
 
-    public static Label createIconLabel(Ikon ikon) {
-        Label label = new Label();
-        final FontIcon fontIcon = new FontIcon();
-        fontIcon.setIconSize(12);
-        label.setGraphic(fontIcon);
-        fontIcon.setIconCode(ikon);
-        fontIcon.setStyle("-fx-icon-color: -fx-text-fill;");
-        return label;
-    }
     public static FontIcon createIcon(Ikon ikon) {
         final FontIcon fontIcon = new FontIcon();
         fontIcon.setIconSize(12);

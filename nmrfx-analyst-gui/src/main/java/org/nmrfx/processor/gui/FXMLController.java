@@ -42,8 +42,7 @@ import javafx.stage.Stage;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.controlsfx.control.SegmentedButton;
 import org.controlsfx.dialog.ExceptionDialog;
-import org.kordamp.ikonli.material2.Material2MZ;
-import org.kordamp.ikonli.materialdesign2.*;
+import org.kordamp.ikonli.feather.Feather;
 import org.nmrfx.analyst.gui.AnalystApp;
 import org.nmrfx.analyst.gui.molecule.MoleculeMenuActions;
 import org.nmrfx.analyst.gui.molecule.MoleculeUtils;
@@ -126,8 +125,8 @@ public class FXMLController implements Initializable, StageBasedController, Publ
     private final ObservableList<PolyChart> charts = FXCollections.observableArrayList();
     private final BooleanProperty sliceStatus = new SimpleBooleanProperty(false);
     private final UndoManager undoManager = new UndoManager();
-    private final Button haltButton = GUIUtils.iconButton(MaterialDesignS.STOP, "Halt");
-    private final Button favoriteButton = GUIUtils.iconButton(MaterialDesignH.HEART, "Favorite");
+    private final Button haltButton = GUIUtils.iconButton(Feather.OCTAGON, "Halt");
+    private final Button favoriteButton = GUIUtils.iconButton(Feather.HEART, "Favorite");
     private final SimpleBooleanProperty processControllerVisible = new SimpleBooleanProperty(false);
     private final ToggleButton processorButton = new ToggleButton("Processor");
     private final NmrControlRightSidePane nmrControlRightSidePane = new NmrControlRightSidePane();
@@ -1839,7 +1838,7 @@ public class FXMLController implements Initializable, StageBasedController, Publ
     private void initToolBar(ToolBar toolBar) {
         ArrayList<Node> buttons = new ArrayList<>();
         ButtonBase bButton;
-        bButton = GUIUtils.iconButton(MaterialDesignF.FILE, "Datasets");
+        bButton = GUIUtils.iconButton(Feather.FILE, "Datasets");
         bButton.setOnAction(this::showDatasetBrowser);
         buttons.add(bButton);
         favoriteButton.setOnAction(e -> saveAsFavorite());
@@ -1848,28 +1847,28 @@ public class FXMLController implements Initializable, StageBasedController, Publ
         buttons.add(favoriteButton);
         //buttons.add(new Separator(Orientation.VERTICAL));
 
-        bButton = GUIUtils.iconButton(MaterialDesignR.REFRESH, "Refresh");
+        bButton = GUIUtils.iconButton(Feather.REFRESH_CW, "Refresh");
         bButton.setOnAction(e -> getActiveChart().refresh());
         buttons.add(bButton);
         buttons.add(haltButton);
 
         //buttons.add(new Separator(Orientation.VERTICAL));
-        bButton = GUIUtils.iconButton(MaterialDesignU.UNDO, "Undo");
+        bButton = GUIUtils.iconButton(Feather.ROTATE_CCW, "Undo");
         bButton.setOnAction(e -> undo());
         buttons.add(bButton);
         bButton.disableProperty().bind(undoManager.undoable.not());
-        bButton = GUIUtils.iconButton(MaterialDesignR.REDO, "Redo");
+        bButton = GUIUtils.iconButton(Feather.ROTATE_CW, "Redo");
         bButton.setOnAction(e -> redo());
         buttons.add(bButton);
         bButton.disableProperty().bind(undoManager.redoable.not());
 
-        bButton = GUIUtils.iconButton(Material2MZ.ZOOM_OUT_MAP, "Full");
+        bButton = GUIUtils.iconButton(Feather.MAXIMIZE, "Full");
         bButton.setOnMouseClicked(this::doFull);
         buttons.add(bButton);
-        bButton = GUIUtils.iconButton(MaterialDesignE.EXPAND_ALL, "Expand");
+        bButton = GUIUtils.iconButton(Feather.MINIMIZE, "Expand");
         bButton.setOnMouseClicked(this::doExpand);
         buttons.add(bButton);
-        bButton = GUIUtils.iconButton(Material2MZ.ZOOM_IN, "In");
+        bButton = GUIUtils.iconButton(Feather.ZOOM_IN, "In");
         bButton.setOnMouseClicked(e -> doZoom(e, 1.2));
         bButton.setOnScroll((ScrollEvent event) -> {
             double y = event.getDeltaY();
@@ -1881,7 +1880,7 @@ public class FXMLController implements Initializable, StageBasedController, Publ
             }
         });
         buttons.add(bButton);
-        bButton = GUIUtils.iconButton(Material2MZ.ZOOM_OUT, "Out");
+        bButton = GUIUtils.iconButton(Feather.ZOOM_OUT, "Out");
         bButton.setOnMouseClicked(e -> doZoom(e, 0.8));
         bButton.setOnScroll((ScrollEvent event) -> {
             double y = event.getDeltaY();
@@ -1895,10 +1894,10 @@ public class FXMLController implements Initializable, StageBasedController, Publ
         buttons.add(bButton);
 
        // buttons.add(new Separator(Orientation.VERTICAL));
-        bButton = GUIUtils.iconButton(MaterialDesignA.ARROW_UP_DOWN, "Auto");
+        bButton = GUIUtils.iconButton(Feather.REPEAT, "Auto");
         bButton.setOnMouseClicked(e -> doScale(e, 0.0));
         buttons.add(bButton);
-        bButton = GUIUtils.iconButton(MaterialDesignA.ARROW_UP, "Higher");
+        bButton = GUIUtils.iconButton(Feather.ARROW_UP, "Higher");
         bButton.setOnMouseClicked(e -> doScale(e, 0.8));
         bButton.setOnScroll((ScrollEvent event) -> {
             double y = event.getDeltaY();
@@ -1911,7 +1910,7 @@ public class FXMLController implements Initializable, StageBasedController, Publ
             }
         });
         buttons.add(bButton);
-        bButton = GUIUtils.iconButton(MaterialDesignA.ARROW_DOWN, "Lower");
+        bButton = GUIUtils.iconButton(Feather.ARROW_DOWN, "Lower");
         bButton.setOnMouseClicked(e -> doScale(e, 1.2));
 
         bButton.setOnScroll((ScrollEvent event) -> {

@@ -39,8 +39,8 @@ import javafx.scene.shape.Rectangle;
 import javafx.util.converter.IntegerStringConverter;
 import org.controlsfx.control.table.ColumnFilter;
 import org.controlsfx.control.table.TableFilter;
+import org.kordamp.ikonli.feather.Feather;
 import org.kordamp.ikonli.javafx.FontIcon;
-import org.kordamp.ikonli.material2.Material2MZ;
 import org.nmrfx.analyst.gui.AnalystApp;
 import org.nmrfx.processor.datasets.Dataset;
 import org.nmrfx.processor.datasets.vendor.NMRDataUtil;
@@ -974,7 +974,7 @@ public class ScanTable {
     }
 
     private void setMenuGraphics(TableColumn<FileTableItem, ?> column, ContextMenu menu) {
-        FontIcon fontIcon = GUIUtils.createIcon(Material2MZ.MENU);
+        FontIcon fontIcon = GUIUtils.createIcon(Feather.MENU);
         column.setGraphic(fontIcon);
         column.setContextMenu(menu);
     }

@@ -9,6 +9,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import org.kordamp.ikonli.feather.Feather;
 import org.kordamp.ikonli.javafx.FontIcon;
 import org.nmrfx.processor.gui.annotations.*;
 import org.nmrfx.processor.gui.spectra.crosshair.CrossHairs;
@@ -47,47 +48,45 @@ public class AnnotationController {
         vBox.getChildren().add(toolBar);
 
         int iconSize = 18;
-        FontIcon arrowFontIcon = new FontIcon();
-        arrowFontIcon.setIconLiteral("mdi2a-arrow-top-left-bottom-right");
+
+        FontIcon arrowFontIcon = new FontIcon(Feather.ARROW_UP_RIGHT);
         arrowFontIcon.setIconSize(iconSize);
         Button arrowButton = new Button("Arrow", arrowFontIcon);
         arrowButton.setContentDisplay(ContentDisplay.TOP);
         arrowButton.setOnAction(e -> createArrow());
         toolBar.getItems().add(arrowButton);
 
-        FontIcon rectangleFontIcon = new FontIcon();
-        rectangleFontIcon.setIconLiteral("mdi2r-rectangle-outline");
+        FontIcon rectangleFontIcon = new FontIcon(Feather.SQUARE);
         rectangleFontIcon.setIconSize(iconSize);
         Button rectangleButton = new Button("Rectangle", rectangleFontIcon);
         rectangleButton.setContentDisplay(ContentDisplay.TOP);
         rectangleButton.setOnAction(e -> createRectangle());
         toolBar.getItems().add(rectangleButton);
 
-        FontIcon ovalFontIcon = new FontIcon();
-        ovalFontIcon.setIconLiteral("mdi2c-circle-outline");
+        FontIcon ovalFontIcon = new FontIcon(Feather.CIRCLE);
         ovalFontIcon.setIconSize(iconSize);
         Button ovalButton = new Button("Oval", ovalFontIcon);
         ovalButton.setContentDisplay(ContentDisplay.TOP);
         ovalButton.setOnAction(e -> createOval());
         toolBar.getItems().add(ovalButton);
 
-        FontIcon lineFontIcon = new FontIcon();
-        lineFontIcon.setIconLiteral("mdi2f-format-text-rotation-angle-up");
+        FontIcon lineFontIcon = new FontIcon(Feather.EDIT_3);
         lineFontIcon.setIconSize(iconSize);
         Button lineButton = new Button("Annotate", lineFontIcon);
         lineButton.setContentDisplay(ContentDisplay.TOP);
         lineButton.setOnAction(e -> createLine());
         toolBar.getItems().add(lineButton);
 
-        FontIcon textFontIcon = new FontIcon();
-        textFontIcon.setIconLiteral("mdi2f-format-size");
+        FontIcon textFontIcon = new FontIcon(Feather.TYPE);
         textFontIcon.setIconSize(iconSize);
         Button textButton = new Button("Text Box", textFontIcon);
         textButton.setContentDisplay(ContentDisplay.TOP);
         textButton.setOnAction(e -> createText());
         toolBar.getItems().add(textButton);
+
         arrangeControls(vBox);
         configureControls();
+
     }
 
     void arrangeControls(VBox vBox) {

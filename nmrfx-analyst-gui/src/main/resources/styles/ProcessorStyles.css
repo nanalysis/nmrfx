@@ -5,9 +5,6 @@
     -fx-base: #ececec
 }
 
-.button {
-    -fx-font-weight: bold;
-}
 
 .toolButton {
     -fx-content-display:top;
@@ -104,4 +101,10 @@
 }
 .section-title-label:selected {
     -fx-text-fill: -color-accent-fg;
+}
+
+.ikonli-font-icon {
+    -fx-font-family: "FeatherIcons";
+    -fx-font-weight: normal;
+    -fx-font-style: normal;
 }

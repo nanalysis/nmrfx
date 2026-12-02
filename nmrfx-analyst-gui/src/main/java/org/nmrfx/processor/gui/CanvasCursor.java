@@ -3,17 +3,17 @@ package org.nmrfx.processor.gui;
 import javafx.scene.Cursor;
 import org.apache.commons.lang3.SystemUtils;
 import org.kordamp.ikonli.Ikon;
-import org.kordamp.ikonli.material2.Material2AL;
-import org.kordamp.ikonli.material2.Material2MZ;
+import org.kordamp.ikonli.feather.Feather;
 
 import java.util.Arrays;
 
 public enum CanvasCursor {
-    SELECTOR(SystemUtils.IS_OS_LINUX ? Cursor.HAND : Cursor.MOVE, "Selector", Material2MZ.NORTH_WEST),
-    CROSSHAIR(Cursor.CROSSHAIR, "Crosshair", Material2MZ.PLUS),
-    PEAK(Cursor.N_RESIZE, "Peak", Material2AL.ARROW_UPWARD),
-    REGION(Cursor.E_RESIZE, "Region", Material2AL.HORIZONTAL_DISTRIBUTE),
-    SLICE(Cursor.H_RESIZE, "Slice", Material2AL.HORIZONTAL_DISTRIBUTE);
+    SELECTOR(SystemUtils.IS_OS_LINUX ? Cursor.HAND : Cursor.MOVE, "Selector",
+            SystemUtils.IS_OS_LINUX ? Feather.MOUSE_POINTER : Feather.MOUSE_POINTER),
+    CROSSHAIR(Cursor.CROSSHAIR, "Crosshair", Feather.CROSSHAIR),
+    PEAK(Cursor.N_RESIZE, "Peak", Feather.ARROW_UP),
+    REGION(Cursor.E_RESIZE, "Region", Feather.COLUMNS),
+    SLICE(Cursor.H_RESIZE, "Slice", Feather.CODE);
 
     private final Cursor cursor;
     private final String label;

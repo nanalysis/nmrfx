@@ -1,7 +1,6 @@
 package org.nmrfx.processor.gui.utils;
 
 import atlantafx.base.theme.Styles;
-import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
 import javafx.css.PseudoClass;
 import javafx.event.Event;
@@ -18,7 +17,8 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
-import org.kordamp.ikonli.material2.Material2AL;
+import org.kordamp.ikonli.feather.Feather;
+import org.kordamp.ikonli.javafx.FontIcon;
 import org.nmrfx.processor.processing.ProcessingOperation;
 import org.nmrfx.processor.gui.ProcessorController;
 import org.nmrfx.processor.processing.ProcessingOperationGroup;
@@ -180,7 +180,7 @@ public class ModifiableAccordionScrollPane extends ScrollPane {
             checkBox.setOnAction(e -> updateTitle());
             Color fillColor = processingOperation.isDisabled() ? Color.BLUE : Color.GRAY;
             titledPane.setTextFill(fillColor);
-            Label moveIcon = GUIUtils.createIconLabel(Material2AL.DRAG_INDICATOR);
+            FontIcon moveIcon = GUIUtils.createIcon(Feather.MORE_VERTICAL);
             moveIcon.setOnMouseReleased(Event::consume);
             titleBox.getChildren().addAll(checkBox, moveIcon);
             setupDragHandling(titledPane, moveIcon);

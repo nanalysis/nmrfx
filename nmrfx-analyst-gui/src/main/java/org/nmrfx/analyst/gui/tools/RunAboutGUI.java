@@ -29,7 +29,7 @@ import javafx.scene.text.TextAlignment;
 import javafx.stage.FileChooser;
 import javafx.util.Subscription;
 import org.controlsfx.dialog.ExceptionDialog;
-import org.kordamp.ikonli.material2.Material2AL;
+import org.kordamp.ikonli.feather.Feather;
 import org.nmrfx.analyst.gui.AnalystApp;
 import org.nmrfx.chemistry.Atom;
 import org.nmrfx.chemistry.Polymer;
@@ -691,7 +691,7 @@ public class RunAboutGUI implements PeakListener, ControllerTool {
         bButton = GUIUtils.lastItemButton();
         bButton.setOnAction(navigator::lastPeak);
         buttons.add(bButton);
-        deleteButton = GUIUtils.toggleButton(Material2AL.DELETE, null);
+        deleteButton = GUIUtils.toggleButton(Feather.TRASH_2, null);
         // prevent accidental activation when inspector gets focus after hitting space bar on peak in spectrum
         // a second space bar hit would activate
         deleteButton.setOnKeyPressed(Event::consume);
