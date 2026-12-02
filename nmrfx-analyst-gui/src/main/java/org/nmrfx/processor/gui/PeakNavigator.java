@@ -1,5 +1,6 @@
 package org.nmrfx.processor.gui;
 
+import atlantafx.base.theme.Styles;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.Event;
@@ -7,6 +8,7 @@ import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import org.kordamp.ikonli.feather.Feather;
 import org.nmrfx.analyst.gui.AnalystApp;
 import org.nmrfx.analyst.gui.peaks.PeakIDController;
 import org.nmrfx.fxutil.Fx;
@@ -26,9 +28,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
-import static org.kordamp.ikonli.material2.Material2AL.*;
-import static org.kordamp.ikonli.material2.Material2MZ.NAVIGATE_BEFORE;
-import static org.kordamp.ikonli.material2.Material2MZ.NAVIGATE_NEXT;
 
 /**
  * @author Bruce Johnson
@@ -43,7 +42,6 @@ public class PeakNavigator implements PeakListener {
     PeakNavigable peakNavigable;
     PeakList peakList;
     Peak currentPeak;
-    Background defaultBackground = null;
     Optional<List<Peak>> matchPeaks = Optional.empty();
     int matchIndex = 0;
     Consumer<PeakNavigator> closeAction = null;
@@ -117,20 +115,20 @@ public class PeakNavigator implements PeakListener {
         Button closeButton = GUIUtils.closeButton();
         closeButton.setOnAction(e -> close());
 
-        bButton = GUIUtils.iconButton(FIRST_PAGE, null);
+        bButton = GUIUtils.iconButton(Feather.CHEVRONS_LEFT, null);
         bButton.setOnAction(navigator::firstPeak);
         buttons.add(bButton);
-        bButton = GUIUtils.iconButton(NAVIGATE_BEFORE, null);
+        bButton = GUIUtils.iconButton(Feather.CHEVRON_LEFT, null);
 
         bButton.setOnAction(navigator::previousPeak);
         buttons.add(bButton);
-        bButton = GUIUtils.iconButton(NAVIGATE_NEXT, null);
+        bButton = GUIUtils.iconButton(Feather.CHEVRON_RIGHT, null);
         bButton.setOnAction(navigator::nextPeak);
         buttons.add(bButton);
-        bButton = GUIUtils.iconButton(LAST_PAGE, null);
+        bButton = GUIUtils.iconButton(Feather.CHEVRONS_RIGHT, null);
         bButton.setOnAction(navigator::lastPeak);
         buttons.add(bButton);
-        deleteButton = GUIUtils.toggleButton(DELETE, null);
+        deleteButton = GUIUtils.toggleButton(Feather.TRASH_2, null);
         // prevent accidental activation when inspector gets focus after hitting space bar on peak in spectrum
         // a second space bar hit would activate
         deleteButton.setOnKeyPressed(Event::consume);
@@ -341,17 +339,9 @@ public class PeakNavigator implements PeakListener {
     }
 
     void updateDeleteStatus() {
-        if (defaultBackground == null) {
-            defaultBackground = peakIdField.getBackground();
-        }
-        if ((currentPeak != null) && (currentPeak.getStatus() < 0)) {
-            deleteButton.setSelected(true);
-            peakIdField.setBackground(DELETE_BACKGROUND);
-        } else {
-            deleteButton.setSelected(false);
-            peakIdField.setBackground(defaultBackground);
-        }
-
+        boolean isDeleted = (currentPeak != null) && (currentPeak.getStatus() < 0);
+        deleteButton.setSelected(isDeleted);
+        peakIdField.pseudoClassStateChanged(Styles.STATE_DANGER, isDeleted);
     }
 
     private void setPeakIdField() {

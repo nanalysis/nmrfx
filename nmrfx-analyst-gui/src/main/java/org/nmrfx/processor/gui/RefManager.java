@@ -34,7 +34,7 @@ import javafx.util.converter.DoubleStringConverter;
 import javafx.util.converter.IntegerStringConverter;
 import org.apache.commons.collections4.iterators.PermutationIterator;
 import org.controlsfx.control.textfield.CustomTextField;
-import org.kordamp.ikonli.material2.Material2AL;
+import org.kordamp.ikonli.feather.Feather;
 import org.nmrfx.datasets.Nuclei;
 import org.nmrfx.processor.datasets.AcquisitionType;
 import org.nmrfx.processor.datasets.DatasetType;
@@ -631,7 +631,7 @@ public class RefManager {
             Insets insets = new Insets(5, 5, 5, 10);
             label.setPadding(insets);
             gridPane.add(label, 1, row);
-            ToggleButton toggleButton = GUIUtils.toggleButton(Material2AL.LOCK,null);
+            ToggleButton toggleButton = GUIUtils.toggleButton(Feather.LOCK,null);
             gridPane.add(toggleButton, 0, row);
             toggleButton.setSelected(dataProp.locked);
             toggleButton.setOnAction(e -> updateEditable(toggleButton, dataProp, nmrData, nDim));

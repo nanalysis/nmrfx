@@ -26,8 +26,8 @@ import javafx.scene.control.*;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
-import org.kordamp.ikonli.materialdesign2.MaterialDesignC;
 import javafx.util.Subscription;
+import org.kordamp.ikonli.feather.Feather;
 import org.nmrfx.analyst.gui.tools.StripsTable;
 import org.nmrfx.datasets.DatasetBase;
 import org.nmrfx.peaks.Peak;
@@ -122,7 +122,7 @@ public class StripController implements ControllerTool {
         this.setupToolBar = new ToolBar();
         this.vBox.getChildren().addAll(toolBar, setupToolBar);
 
-        Button closeButton = GUIUtils.iconButton(MaterialDesignC.CLOSE, "Close");
+        Button closeButton = GUIUtils.iconButton(Feather.X, "Close");
         closeButton.setOnAction(e -> close());
         toolBar.getItems().add(closeButton);
 
