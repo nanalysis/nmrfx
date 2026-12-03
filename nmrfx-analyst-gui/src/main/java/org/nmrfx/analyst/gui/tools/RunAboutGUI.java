@@ -1018,7 +1018,7 @@ public class RunAboutGUI implements PeakListener, ControllerTool {
 
         void setLabel(String aName, double value, double delta) {
             Label label = labelMap.get(aName);
-            if (!Double.isNaN(value)) {
+            if ((label != null) && !Double.isNaN(value)) {
                 label.setText(String.format("%.1f", value));
                 if (delta > 0.6) {
                     label.setTextFill(Color.MAGENTA);
