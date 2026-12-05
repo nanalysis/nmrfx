@@ -881,8 +881,8 @@ public class SpinSystem {
 
     public void calcCombinations(boolean display) {
         PeakTypeMatches peakTypeMatches = getPeakMatches();
-        Optional<Map<AtomEnum, List<Double>>[]> cResultOpt = calcCombinations(peakTypeMatches.cMatches, display);
-        Optional<Map<AtomEnum, List<Double>>[]> otherResultOpt = calcCombinations(peakTypeMatches.otherMatches, display);
+        Optional<Map<AtomEnum, List<Double>>[]> cResultOpt = calcCombinations(peakTypeMatches.cMatches, display, true);
+        Optional<Map<AtomEnum, List<Double>>[]> otherResultOpt = calcCombinations(peakTypeMatches.otherMatches, display, false);
         boolean isGly = false;
         if (otherResultOpt.isPresent()) {
             Map<AtomEnum, List<Double>>[] shiftList = otherResultOpt.get();
@@ -938,7 +938,7 @@ public class SpinSystem {
         }
     }
 
-    public Optional<Map<AtomEnum, List<Double>>[]> calcCombinations(List<PeakMatch> peakTypeMatches, boolean display) {
+    public Optional<Map<AtomEnum, List<Double>>[]> calcCombinations(List<PeakMatch> peakTypeMatches, boolean display, boolean isCMatch) {
         purgeDeleted();
         double[] intensities = getNormalizedIntensities(peakTypeMatches);
         int nPeaks = peakTypeMatches.size();
@@ -989,7 +989,10 @@ public class SpinSystem {
             shiftList[0] = new HashMap<>();
             shiftList[1] = new HashMap<>();
             addShift(nPeaks, resAtomPatterns, shiftList, null);
-
+            if (isCMatch && (resAtomPatterns.length == 1) ) {
+                int[] pt = new int[1];
+                setUserFields(peakTypeMatches, resAtomPatterns, pt);
+            }
         } else {
             int[] indices = new int[nCountable];
             int j = 0;
