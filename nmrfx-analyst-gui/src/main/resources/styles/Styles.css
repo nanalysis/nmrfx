@@ -101,7 +101,40 @@
 
 
 .ikonli-font-icon {
-    -fx-font-family: "Feather";
+    -fx-font-family: "FeatherIcons";
     -fx-font-weight: normal;
-    -fx-font-style: normal;
 }
+
+.split-menu-button .ikonli-font-icon {
+      -fx-font-family: "FeatherIcons" !important; /* Replace with your pack's exact font family */
+      -fx-font-weight: normal !important;
+      -fx-font-style: normal !important;
+  }
+
+  /* ---- ControlsFX StatusBar, AtlantaFX look ---- */
+  .status-bar {
+      -fx-background-color: -color-bg-subtle;
+      -fx-background-insets: 0;
+      -fx-background-radius: 0;
+      -fx-border-color: -color-border-muted transparent transparent transparent;
+      -fx-border-width: 1 0 0 0;
+      -fx-padding: 2 8 2 8;
+      -fx-min-height: 28px;
+      -fx-pref-height: 28px;
+  }
+
+  /* the status text and any labels you add */
+  .status-bar .label {
+      -fx-text-fill: -color-fg-muted;
+      -fx-font-size: 0.9em;
+  }
+
+  /* left/right item containers */
+  .status-bar .left-items,
+  .status-bar .right-items {
+      -fx-spacing: 8;
+      -fx-alignment: center-left;
+  }
+  .status-bar .right-items {
+      -fx-alignment: center-right;
+  }
