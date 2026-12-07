@@ -749,6 +749,8 @@ public class PolyChart extends Region {
         newController.getStatusBar().setMode(controller.getStatusBar().getMode(), controller.getStatusBar().getModeDimensions());
         newChart.pasteLimits();
         newChart.refresh();
+        // second paste as refresh above may fire binding from disdim
+        newChart.pasteLimits();
     }
 
     public void unifyLimits() {
@@ -793,6 +795,7 @@ public class PolyChart extends Region {
     public void pasteFromBuffer() {
         if (chartBuffer != null) {
             chartBuffer.copyTo(this);
+            refresh();
         }
     }
 
@@ -822,7 +825,6 @@ public class PolyChart extends Region {
             peakAttr.copyTo(newPeakAttr);
         }
         axes.copyTo(newChart.axes);
-        newChart.refresh();
     }
 
     private List<DatasetAttributes> getUpdateList() {
