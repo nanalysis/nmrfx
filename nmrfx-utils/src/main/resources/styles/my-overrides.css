@@ -65,3 +65,9 @@
     -fx-font-weight: normal;
     -fx-font-style: normal;
 }
+.split-menu-button .ikonli-font-icon {
+    -fx-font-family: "FeatherIcons" !important; /* Replace with your pack's exact font family */
+    -fx-font-weight: normal !important;
+    -fx-font-style: normal !important;
+}
+
